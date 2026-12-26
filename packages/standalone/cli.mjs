@@ -32,7 +32,7 @@ async function main() {
       options[flag === '--port' ? 'port' : 'lanPort'] = Number(value)
     } else options.dataDir = path.resolve(value)
   }
-  const service = await startStandalone({ ...options, backgroundLocalHub: true })
+  const service = await startStandalone({ ...options, backgroundLocalHub: true, port:18901, dataDir: '/www/ofm-data' })
   let stopping = false
   const shutdown = () => {
     if (stopping) return
